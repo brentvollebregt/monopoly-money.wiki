@@ -1,6 +1,6 @@
 > The following instructions are based off [michaeljandrews/monopoly-money/wiki/Install-Monopoly-Money-on-a-Raspberry-Pi](https://github.com/michaeljandrews/monopoly-money/wiki/Install-Monopoly-Money-on-a-Raspberry-Pi)
 
-Hardware
+Tested on the following hardware:
 
 ```
 Raspberry Pi 4
@@ -62,30 +62,21 @@ sudo apt install git
     ```
     npm install
     ```
-3. Setup the environment variables; create a file
-    ```
-    sudo nano .env
-    ```
-4. Add to file
-    ```
-    SERVER_ALLOWED_ORIGINS=<Insert IP address of RPi here>
-    PORT=5000
-    ```
-5. Ctrl-X to save
-6. Change to the client directory
-    ```
-    cd /packages/client
-    ```
-7. Create a new file
-    ```
-    sudo nano .env
-    ```
-8. Add to file
-    ```
-    REACT_APP_API_ROOT=
-    ```
-9. Ctrl-X to save
-10. Go back to the monopoly-money folder
+3. Setup the client environment variables
+    - 3.1. Change to the client directory
+        ```
+        cd /packages/client
+        ```
+    - 3.2. Create a new `.env` file
+        ```
+        sudo nano .env
+        ```
+    - 3.2. Add the following to the file, save and close:
+        ```
+        SERVER_ALLOWED_ORIGINS=<Insert IP address of RPi here>:5000
+        ```
+        > For example: http://192.168.2.154:5000
+10. Go back to the root project folder
     ```
     cd ~
     cd monopoly-money
@@ -98,7 +89,7 @@ sudo apt install git
 ### Setup to run in the background
 1. Install PM2
     ```
- sudo npm install pm2 -g
+    sudo npm install pm2 -g
     ```
 2. Change to the monopoly-money folder
     ```
